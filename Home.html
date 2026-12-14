@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DreamMotion AI Studio</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#080914;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:22px 16px;
+ background:#111225;
+ border-bottom:1px solid #29284a;
+}
+.logo{
+ font-size:25px;
+ font-weight:bold;
+ color:#a78bfa;
+}
+.logo span{color:#38bdf8}
+header p{color:#aaa;font-size:13px}
+main{padding:16px;max-width:850px;margin:auto}
+.hero{
+ padding:25px 18px;
+ border-radius:18px;
+ background:linear-gradient(135deg,#29205c,#102e50);
+ margin-bottom:22px;
+}
+.hero h1{font-size:28px;margin:0 0 10px}
+.hero p{color:#ddd;line-height:1.5}
+.section-title{font-size:19px;margin:25px 0 12px}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+.tool{
+ background:#151629;
+ border:1px solid #29294a;
+ border-radius:14px;
+ padding:17px 12px;
+ min-height:105px;
+}
+.tool .emoji{font-size:27px}
+.tool h3{font-size:15px;margin:10px 0 5px}
+.tool p{font-size:12px;color:#aaa;margin:0}
+.panel{
+ background:#151629;
+ border:1px solid #303052;
+ padding:17px;
+ border-radius:16px;
+ margin-top:12px;
+}
+label{display:block;margin:14px 0 7px;color:#ddd;font-size:13px}
+input,select,textarea{
+ width:100%;
+ padding:13px;
+ border-radius:9px;
+ border:1px solid #38385a;
+ background:#090b18;
+ color:white;
+ font-size:15px;
+}
+textarea{min-height:95px;resize:vertical}
+button{
+ background:linear-gradient(90deg,#8b5cf6,#2563eb);
+ border:0;
+ color:white;
+ padding:13px 17px;
+ border-radius:10px;
+ font-weight:bold;
+ font-size:14px;
+ margin-top:15px;
+ width:100%;
+}
+button:active{opacity:.8}
+#result{
+ white-space:pre-wrap;
+ line-height:1.6;
+ color:#eee;
+ font-size:14px;
+}
+.note{color:#999;font-size:12px;line-height:1.5}
+footer{text-align:center;padding:30px;color:#777;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">DREAMMOTION <span>AI</span></div>
+ <p>Your world of creativity starts here.</p>
+</header>
+
+<main>
+ <section class="hero">
+  <h1>Create Beyond Limits.</h1>
+  <p>One creative studio for videos, scripts, voice, music, posters and graphic design.</p>
+ </section>
+
+ <h2 class="section-title">Your Creative Studio</h2>
+ <div class="grid">
+  <div class="tool"><div class="emoji">🎬</div><h3>AI Video</h3><p>Plan cinematic videos.</p></div>
+  <div class="tool"><div class="emoji">✍️</div><h3>AI Script</h3><p>Create video scripts.</p></div>
+  <div class="tool"><div class="emoji">🎙️</div><h3>AI Voice</h3><p>Voice studio concept.</p></div>
+  <div class="tool"><div class="emoji">🎵</div><h3>Music Studio</h3><p>Music creation workspace.</p></div>
+  <div class="tool"><div class="emoji">🖼️</div><h3>Poster Designer</h3><p>Design creative posters.</p></div>
+  <div class="tool"><div class="emoji">🎨</div><h3>Graphic Design</h3><p>Explore graphic ideas.</p></div>
+  <div class="tool"><div class="emoji">✨</div><h3>Templates</h3><p>Creative template ideas.</p></div>
+  <div class="tool"><div class="emoji">✂️</div><h3>Video Editor</h3><p>Plan your video edits.</p></div>
+ </div>
+
+ <h2 class="section-title">AI Script Generator</h2>
+ <section class="panel">
+  <label>What do you want to create?</label>
+  <textarea id="idea" placeholder="Example: A luxury sports bottle advertisement..."></textarea>
+
+  <label>Content type</label>
+  <select id="type">
+   <option>Advertisement</option>
+   <option>Short film</option>
+   <option>YouTube video</option>
+   <option>Instagram Reel</option>
+   <option>Product promotion</option>
+   <option>Movie trailer</option>
+  </select>
+
+  <label>Video duration</label>
+  <select id="duration">
+   <option>15 seconds</option>
+   <option selected>30 seconds</option>
+   <option>60 seconds</option>
+   <option>2 minutes</option>
+  </select>
+
+  <label>Language</label>
+  <select id="language">
+   <option>English</option>
+   <option>Hindi</option>
+   <option>Kannada</option>
+   <option>Spanish</option>
+   <option>French</option>
+   <option>Arabic</option>
+   <option>Portuguese</option>
+   <option>Japanese</option>
+   <option>Korean</option>
+   <option>Chinese</option>
+   <option>German</option>
+   <option>Other / Global</option>
+  </select>
+
+  <label>Visual style</label>
+  <select id="style">
+   <option>Cinematic</option>
+   <option>Luxury</option>
+   <option>Futuristic</option>
+   <option>Action</option>
+   <option>Realistic</option>
+   <option>Funny</option>
+  </select>
+
+  <button onclick="generateScript()">Generate My Script ✨</button>
+  <div class="panel" id="output" style="display:none">
+   <h3>Your Script</h3>
+   <div id="result"></div>
+   <button onclick="copyScript()">Copy Script</button>
+  </div>
+  <p class="note">This first version creates starter scripts in your browser. Live AI video, voice and music generation will need AI service integrations.</p>
+ </section>
+</main>
+
+<footer>© 2026 DreamMotion AI · Create Your Imagination</footer>
+
+<script>
+function generateScript(){
+ const idea=document.getElementById("idea").value.trim();
+ if(!idea){
+  alert("Please enter your video idea first!");
+  return;
+ }
+ const type=document.getElementById("type").value;
+ const duration=document.getElementById("duration").value;
+ const language=document.getElementById("language").value;
+ const style=document.getElementById("style").value;
+
+ const script=
+ "DREAMMOTION AI — VIDEO SCRIPT\n\n"+
+ "IDEA: "+idea+"\n"+
+ "TYPE: "+type+"\n"+
+ "DURATION: "+duration+"\n"+
+ "LANGUAGE: "+language+"\n"+
+ "STYLE: "+style+"\n\n"+
+ "SCENE 1 — THE HOOK\n"+
+ "Open with a powerful visual that grabs attention. Use dramatic camera movement and cinematic lighting.\n\n"+
+ "SCENE 2 — INTRODUCTION\n"+
+ "Introduce the main subject: "+idea+". Show it clearly with beautiful visuals.\n\n"+
+ "SCENE 3 — THE STORY\n"+
+ "Show the main benefits, important details and what makes this idea special. Use engaging visuals and voice-over in "+language+".\n\n"+
+ "SCENE 4 — THE FINAL MOMENT\n"+
+ "End with a memorable cinematic shot and a strong call to action.\n\n"+
+ "VISUAL DIRECTION: "+style+"\n"+
+ "MUSIC: Choose suitable background music and sound effects.\n\n"+
+ "Created with DreamMotion AI.";
+ document.getElementById("result").textContent=script;
+ document.getElementById("output").style.display="block";
+}
+function copyScript(){
+ const text=document.getElementById("result").textContent;
+ if(navigator.clipboard){
+  navigator.clipboard.writeText(text).then(()=>alert("Script copied!"));
+ }else{
+  alert("Please select and copy your script.");
+ }
+}
+</script>
+</body>
+</html>
